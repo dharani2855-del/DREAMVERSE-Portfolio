@@ -124,3 +124,15 @@ a{color:#7ff6ff}
     touch-action: none;
   }
 }
+#touch {
+  display: flex !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+#touch button {
+  background: #ffffff;
+  color: #111111;
+  border: 2px solid #00ffff;
+  font-size: 20px;
+}
