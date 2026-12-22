@@ -97,3 +97,30 @@ a{color:#7ff6ff}
     object-position: center;
     border-radius: 50%;
 }
+@media screen and (max-width: 900px) {
+  #touch {
+    display: flex !important;
+    position: fixed;
+    z-index: 9999;
+    bottom: 30px;
+    left: 12px;
+    right: 12px;
+    justify-content: space-between;
+    align-items: flex-end;
+    pointer-events: none;
+  }
+
+  #touch div {
+    display: flex;
+    gap: 8px;
+  }
+
+  #touch button {
+    display: block;
+    min-width: 50px;
+    min-height: 50px;
+    font-size: 17px;
+    pointer-events: auto;
+    touch-action: none;
+  }
+}
