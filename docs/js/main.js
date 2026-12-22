@@ -76,7 +76,12 @@ const keys = {};
 let started = false, open = false, near = null, yaw = Math.PI, pitch = .35, vy = 0, air = 0, grounded = true;
 const safe = new THREE.Vector3();
 
-$('#go').onclick = e => { started = true; e.target.blur(); $('#start').classList.add('off'); };
+$('#go').onclick = e => {
+  started = true;
+  e.target.blur();
+  $('#start').classList.add('off');
+  $('#touch').style.display = 'flex';
+};
 function openPanel(i) {
   open = true; for (const k in keys) keys[k] = false;
   $('#content').innerHTML = `<h2>${sections[i].name}</h2>${sections[i].html}`;
