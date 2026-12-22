@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DREAMVERSE | Dharani</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Outfit:wght@300;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+</head>
+<body>
+<section id="start">
+  <h1>DREAMVERSE</h1>
+  <p>Explore My World. Discover My Skills. Build the Future.</p>
+  <h2>DHARANI</h2><p>B.Tech Information Technology Student</p>
+  <button id="go" disabled>Loading world…</button>
+</section>
+<div id="hud">WASD move · Shift run · Space jump · E enter · drag to look</div>
+<div id="prompt" hidden></div>
+<div id="modal" hidden><article role="dialog" aria-modal="true"><button id="close" aria-label="Close">✕</button><div id="content"></div></article></div>
+<div id="touch"><div><button data-k="KeyW">▲</button><button data-k="KeyA">◀</button><button data-k="KeyS">▼</button><button data-k="KeyD">▶</button></div>
+<div><button data-k="ShiftLeft">Run</button><button data-k="Space">Jump</button><button data-k="KeyE">E</button></div></div>
+<script type="module" src="js/main.js"></script>
+</body></html>
