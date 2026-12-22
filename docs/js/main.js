@@ -111,8 +111,21 @@ addEventListener('keydown', e => { if (!open && e.code === 'Space') e.preventDef
 addEventListener('keyup', e => keys[e.code] = false);
 addEventListener('blur', () => { for (const k in keys) keys[k] = false; });
 document.querySelectorAll('#touch button').forEach(b => {
-  b.onpointerdown = () => press(b.dataset.k);
-  b.onpointerup = b.onpointercancel = b.onpointerleave = () => keys[b.dataset.k] = false;
+  const code = b.dataset.k;
+
+  b.addEventListener('pointerdown', e => {
+    e.preventDefault();
+    b.setPointerCapture(e.pointerId);
+    press(code);
+  });
+
+  const release = () => {
+    keys[code] = false;
+  };
+
+  b.addEventListener('pointerup', release);
+  b.addEventListener('pointercancel', release);
+  b.addEventListener('lostpointercapture', release);
 });
 const el = renderer.domElement;
 let drag = null;
