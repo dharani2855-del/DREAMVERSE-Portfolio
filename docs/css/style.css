@@ -53,7 +53,7 @@ a{color:#7ff6ff}
   }
 
   #hud {
-    display: none;
+    display: flex;
   }
 
   #prompt {
