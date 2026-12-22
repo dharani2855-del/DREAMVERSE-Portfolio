@@ -136,3 +136,20 @@ a{color:#7ff6ff}
   border: 2px solid #00ffff;
   font-size: 20px;
 }
+@media (max-width: 768px) {
+  #touch {
+    bottom: 15px !important;
+    left: 5px !important;
+    right: 5px !important;
+    z-index: 99999 !important;
+    transform: scale(0.8);
+    transform-origin: bottom center;
+  }
+
+  #touch button {
+    min-width: 42px !important;
+    min-height: 42px !important;
+    padding: 5px !important;
+    font-size: 15px !important;
+  }
+}
