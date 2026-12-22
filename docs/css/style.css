@@ -47,10 +47,18 @@ a{color:#7ff6ff}
   touch-action: none;
 }
 
-@media (pointer: coarse) {
-  #touch { display: flex; }
-  #hud { display: none; }
-  #prompt { bottom: 110px; }
+@media (max-width: 768px) {
+  #touch {
+    display: flex;
+  }
+
+  #hud {
+    display: none;
+  }
+
+  #prompt {
+    bottom: 110px;
+  }
 }
 @keyframes in{from{opacity:0;transform:translateY(30px) scale(.95)}}
 @keyframes f{from{opacity:0}}
