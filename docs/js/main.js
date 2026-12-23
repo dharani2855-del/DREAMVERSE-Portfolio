@@ -117,7 +117,6 @@ function openPanel(i) {
   $('#content').querySelectorAll('img').forEach(img => {
   img.loading = 'eager';
 });
-  $('#avatar')?.append(mini.domElement); 
   $('[data-more]')?.addEventListener('click', e => { $('.more').hidden = false; e.target.remove(); });
   document.querySelectorAll('.tilt').forEach(c => {
     c.onpointermove = e => {
