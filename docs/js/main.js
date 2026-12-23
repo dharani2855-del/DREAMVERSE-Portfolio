@@ -9,9 +9,19 @@ import { sections } from './config.js';
 import { buildWorld, groundAt, solids, portals, animated } from './world.js';
 
 const $ = s => document.querySelector(s);
-const renderer = new THREE.WebGLRenderer({ antialias: true });
-renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
-renderer.shadowMap.enabled = true;
+
+const isMobile = /Android|iPhone|iPad/i.test(navigator.userAgent);
+
+const renderer = new THREE.WebGLRenderer({
+  antialias: !isMobile,
+  powerPreference: 'high-performance'
+});
+
+renderer.setPixelRatio(
+  Math.min(devicePixelRatio, isMobile ? 1 : 1.5)
+);
+
+renderer.shadowMap.enabled = !isMobile;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 document.body.prepend(renderer.domElement);
 
@@ -21,14 +31,25 @@ scene.fog = new THREE.Fog(0x160d45, 60, 190);
 const camera = new THREE.PerspectiveCamera(60, 1, .1, 600);
 scene.add(new THREE.HemisphereLight(0xaeb8ff, 0x552266, 1.7));
 const sun = new THREE.DirectionalLight(0xffd7f4, 2.2);
-sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
+sun.castShadow = !isMobile;
+sun.shadow.mapSize.set(
+  isMobile ? 512 : 2048,
+  isMobile ? 512 : 2048
+);
 Object.assign(sun.shadow.camera, { left: -25, right: 25, top: 25, bottom: -25 });
 scene.add(sun, sun.target);
 buildWorld(scene);
 
 const composer = new EffectComposer(renderer);
 composer.addPass(new RenderPass(scene, camera));
-composer.addPass(new UnrealBloomPass(new THREE.Vector2(256, 256), .55, .4, .8));
+composer.addPass(
+  new UnrealBloomPass(
+    new THREE.Vector2(isMobile ? 128 : 256, isMobile ? 128 : 256),
+    isMobile ? 0.25 : 0.55,
+    0.4,
+    0.8
+  )
+);
 composer.addPass(new OutputPass());
 function resize() {
   renderer.setSize(innerWidth, innerHeight); composer.setSize(innerWidth, innerHeight);
@@ -38,7 +59,7 @@ addEventListener('resize', resize); resize();
 
 // ---- About panel character ----
 const mini = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-mini.setPixelRatio(Math.min(devicePixelRatio, 2)); mini.setSize(180, 260);
+mini.setPixelRatio(Math.min(devicePixelRatio, isMobile ? 1 : 2)); mini.setSize(180, 260);
 const miniScene = new THREE.Scene(), miniCam = new THREE.PerspectiveCamera(40, 180 / 260, .1, 20);
 miniCam.position.set(0, 1.1, 3.1); miniCam.lookAt(0, .95, 0);
 const rim = new THREE.DirectionalLight(0x3ff0ff, 3); rim.position.set(-2, 2, -1);
@@ -80,12 +101,23 @@ $('#go').onclick = e => {
   started = true;
   e.target.blur();
   $('#start').classList.add('off');
-  $('#touch').style.display = 'flex';
+
+  const touch = document.querySelector('#touch');
+
+  touch.style.display = 'flex';
+  touch.style.visibility = 'visible';
+  touch.style.opacity = '1';
+  touch.style.zIndex = '999999';
+
+  console.log('Touch controls:', touch.getBoundingClientRect());
 };
 function openPanel(i) {
   open = true; for (const k in keys) keys[k] = false;
   $('#content').innerHTML = `<h2>${sections[i].name}</h2>${sections[i].html}`;
-  $('#avatar')?.append(mini.domElement);
+  $('#content').querySelectorAll('img').forEach(img => {
+  img.loading = 'eager';
+});
+  $('#avatar')?.append(mini.domElement); 
   $('[data-more]')?.addEventListener('click', e => { $('.more').hidden = false; e.target.remove(); });
   document.querySelectorAll('.tilt').forEach(c => {
     c.onpointermove = e => {
